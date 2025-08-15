@@ -1,0 +1,24 @@
+<!-- /templates/collection.liquid -->
+<div class="collection-header">
+  <h1>{{ collection.title }}</h1>
+  <p>{{ collection.description }}</p>
+</div>
+
+<div class="collection-body">
+  <div id="product-grid" class="product-grid">
+    {% for product in collection.products %}
+      <div class="product-card">
+        <a href="{{ product.url | within: collection }}">
+          <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.featured_image.alt | escape }}">
+          <div class="product-info">
+            <span class="product-title">{{ product.title }}</span>
+            <span class="product-vendor">{{ product.vendor }}</span>
+            <span class="product-price">{{ product.price | money }}</span>
+          </div>
+        </a>
+      </div>
+    {% else %}
+      <p>No products found in this collection.</p>
+    {% endfor %}
+  </div>
+</div>

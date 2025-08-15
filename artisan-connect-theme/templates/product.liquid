@@ -1,0 +1,35 @@
+<!-- /templates/product.liquid -->
+<div class="product-page">
+  <div class="product-media">
+    <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.featured_image.alt | escape }}">
+  </div>
+
+  <div class="product-details">
+    <h1>{{ product.title }}</h1>
+    <p>by <a href="{{ product.vendor | url_for_vendor }}">{{ product.vendor }}</a></p>
+
+    <div class="product-price">
+      <span>{{ product.price | money }}</span>
+    </div>
+
+    <div class="product-description">
+      {{ product.description }}
+    </div>
+
+    <form action="/cart/add" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+      <button type="submit" name="add">Add to Cart</button>
+    </form>
+  </div>
+</div>
+
+<div class="product-reviews">
+  <h2>Customer Reviews</h2>
+  <div id="shopify-product-reviews" data-id="{{product.id}}">
+    <!--
+      This is where a third-party Shopify product reviews app would inject its content.
+      The configuration for this app is documented in SHOPIFY_APP_CONFIG.md.
+    -->
+    <p>Loading reviews...</p>
+  </div>
+</div>
